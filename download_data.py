@@ -1,15 +1,24 @@
 import yfinance as yf
+import os
 
-ticker = "RELIANCE.NS"
 
-df = yf.download(
-    ticker,
-    period="6mo",
-    interval="1d",
-    auto_adjust=True
-)
+def download_data(ticker, period="6mo", interval="1d"):
+    os.makedirs("data", exist_ok=True)
 
-df.to_csv("data/reliance.csv")
+    df = yf.download(
+        ticker,
+        period=period,
+        interval=interval,
+        auto_adjust=True
+    )
 
-print(df.head())
-print("Saved to data/reliance.csv")
+    filename = f"data/{ticker.replace('.NS', '')}.csv"
+    df.to_csv(filename)
+
+    print(f"Saved to {filename}")
+
+    return df
+
+
+if __name__ == "__main__":
+    download_data("RELIANCE.NS")
